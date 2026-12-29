@@ -74,11 +74,161 @@ Lần sau `.\lab start` sẽ dựng một cụm mới, nên hãy làm xong bài 
 | Workloads & Scheduling | 47 | 15% |
 | Storage | 22 | 10% |
 
-1. Học **Workloads**, **Storage**, **Networking** trước, rồi **Architecture**, cuối cùng **Troubleshooting**.
-2. Tự làm trước, bí thì tra [kubernetes.io/docs](https://kubernetes.io/docs/), sau cùng mới xem lời giải.
-3. Làm được phần lớn các bài thì bấm **Start exam** để thi thử (mặc định 16 câu, 120 phút), không xem lời giải.
+### Cách làm mỗi bài
 
-Điểm đậu là 66%. Nên thi khi đạt trên 80% ở 3 lần thi thử liên tiếp.
+1. Tự làm khoảng 8 phút, chỉ tra [kubernetes.io/docs](https://kubernetes.io/docs/).
+2. Bấm **Check**. Vẫn bí thì xem **Show solution**, rồi tự gõ lại từ đầu.
+3. Ghi lại bài phải xem lời giải, làm lại vào đầu buổi sau.
+
+### Lộ trình 81 bài cốt lõi
+
+Làm lần lượt từ trên xuống, từ dễ đến khó. Link mở thẳng bài khi lab đang chạy. Làm xong thì đổi `[ ]` thành `[x]`.
+
+#### Chặng 1: Nền tảng
+
+**Buổi 1: Pod, label, Secret**
+
+- [ ] [Run an nginx Pod](http://localhost:7080/#/tasks/wl-pod) `wl-pod`
+- [ ] [Read a value from a Secret](http://localhost:7080/#/tasks/wl-secret-decode) `wl-secret-decode`
+- [ ] [Find and change Pods by label](http://localhost:7080/#/tasks/wl-labels) `wl-labels`
+- [ ] [Work across namespaces](http://localhost:7080/#/tasks/wl-namespace) `wl-namespace`
+- [ ] [Scale a Deployment](http://localhost:7080/#/tasks/wl-scale) `wl-scale`
+
+**Buổi 2: Cấu hình và rollout**
+
+- [ ] [ConfigMap as a file and an env var](http://localhost:7080/#/tasks/wl-configmap) `wl-configmap`
+- [ ] [Secret as env vars and a volume](http://localhost:7080/#/tasks/wl-secret) `wl-secret`
+- [ ] [Recreate instead of rolling update](http://localhost:7080/#/tasks/wl-recreate) `wl-recreate`
+- [ ] [Roll back a broken rollout](http://localhost:7080/#/tasks/wl-rollout) `wl-rollout`
+- [ ] [Canary release with two Deployments](http://localhost:7080/#/tasks/wl-canary) `wl-canary`
+
+**Buổi 3: Job, DaemonSet, probe**
+
+- [ ] [Job and CronJob](http://localhost:7080/#/tasks/wl-jobs) `wl-jobs`
+- [ ] [CronJob that never runs](http://localhost:7080/#/tasks/wl-cronjob-fix) `wl-cronjob-fix`
+- [ ] [DaemonSet on every node](http://localhost:7080/#/tasks/wl-daemonset) `wl-daemonset`
+- [ ] [Wait for a dependency with an init container](http://localhost:7080/#/tasks/wl-init) `wl-init`
+- [ ] [Startup, liveness and readiness probes](http://localhost:7080/#/tasks/wl-probes) `wl-probes`
+
+**Buổi 4: Xếp lịch Pod**
+
+- [ ] [Pin Pods with nodeSelector and node affinity](http://localhost:7080/#/tasks/wl-node-affinity) `wl-node-affinity`
+- [ ] [Taint a node and tolerate it](http://localhost:7080/#/tasks/wl-taints) `wl-taints`
+- [ ] [Fix Pods stuck in Pending](http://localhost:7080/#/tasks/wl-pending) `wl-pending`
+- [ ] [PriorityClass and preemption](http://localhost:7080/#/tasks/wl-priority) `wl-priority`
+- [ ] [Spread replicas across nodes](http://localhost:7080/#/tasks/wl-spread) `wl-spread`
+
+**Buổi 5: Tài nguyên và HPA**
+
+- [ ] [Autoscale a Deployment on CPU](http://localhost:7080/#/tasks/wl-hpa) `wl-hpa`
+- [ ] [HPA targets show unknown](http://localhost:7080/#/tasks/wl-hpa-unknown) `wl-hpa-unknown`
+- [ ] [Slow down an HPA's scale-down](http://localhost:7080/#/tasks/wl-hpa-behavior) `wl-hpa-behavior`
+- [ ] [LimitRange and ResourceQuota](http://localhost:7080/#/tasks/wl-quota) `wl-quota`
+- [ ] [PodDisruptionBudget for a Deployment](http://localhost:7080/#/tasks/wl-pdb) `wl-pdb`
+- [ ] [StatefulSet with stable storage](http://localhost:7080/#/tasks/wl-statefulset) `wl-statefulset`
+
+#### Chặng 2: Storage và mạng
+
+**Buổi 6: Volume**
+
+- [ ] [Pick the access mode](http://localhost:7080/#/tasks/st-access-modes) `st-access-modes`
+- [ ] [Share files between containers](http://localhost:7080/#/tasks/st-emptydir) `st-emptydir`
+- [ ] [Keep a volume's data after its claim](http://localhost:7080/#/tasks/st-reclaim) `st-reclaim`
+- [ ] [PersistentVolume, claim and Pod](http://localhost:7080/#/tasks/st-pvc) `st-pvc`
+- [ ] [Dynamic provisioning end to end](http://localhost:7080/#/tasks/st-dynamic) `st-dynamic`
+- [ ] [New default StorageClass](http://localhost:7080/#/tasks/st-storageclass) `st-storageclass`
+
+**Buổi 7: Sửa lỗi volume**
+
+- [ ] [PVC waits for its first consumer](http://localhost:7080/#/tasks/st-wffc) `st-wffc`
+- [ ] [Two default StorageClasses](http://localhost:7080/#/tasks/st-two-defaults) `st-two-defaults`
+- [ ] [Pod Pending on a local volume](http://localhost:7080/#/tasks/st-local-pv) `st-local-pv`
+- [ ] [PVC stuck in Pending](http://localhost:7080/#/tasks/st-pending-pvc) `st-pending-pvc`
+- [ ] [Reuse a Released volume](http://localhost:7080/#/tasks/st-released) `st-released`
+
+**Buổi 8: Service và DNS**
+
+- [ ] [Expose a Deployment inside the cluster](http://localhost:7080/#/tasks/nw-clusterip) `nw-clusterip`
+- [ ] [Expose a Deployment on every node](http://localhost:7080/#/tasks/nw-nodeport) `nw-nodeport`
+- [ ] [Headless Service DNS](http://localhost:7080/#/tasks/nw-headless) `nw-headless`
+- [ ] [DNS names of Services and Pods](http://localhost:7080/#/tasks/nw-dns-names) `nw-dns-names`
+- [ ] [Service with no endpoints](http://localhost:7080/#/tasks/nw-readiness) `nw-readiness`
+- [ ] [Forward a domain in CoreDNS](http://localhost:7080/#/tasks/nw-dns-forward) `nw-dns-forward`
+
+**Buổi 9: Ingress và Gateway API**
+
+- [ ] [Route two paths with an Ingress](http://localhost:7080/#/tasks/nw-ingress-rules) `nw-ingress-rules`
+- [ ] [Serve an Ingress over TLS](http://localhost:7080/#/tasks/nw-ingress-tls) `nw-ingress-tls`
+- [ ] [Route traffic with a Gateway and an HTTPRoute](http://localhost:7080/#/tasks/nw-gateway-routes) `nw-gateway-routes`
+- [ ] [Send 20% of traffic to the canary](http://localhost:7080/#/tasks/nw-gateway-canary) `nw-gateway-canary`
+- [ ] [Add HTTPS and redirect HTTP to it](http://localhost:7080/#/tasks/nw-gateway-https) `nw-gateway-https`
+- [ ] [Migrate an Ingress to Gateway API](http://localhost:7080/#/tasks/nw-gateway-migrate) `nw-gateway-migrate`
+
+**Buổi 10: NetworkPolicy**
+
+- [ ] [Let only the frontend and monitoring reach the API](http://localhost:7080/#/tasks/nw-netpol-ingress) `nw-netpol-ingress`
+- [ ] [The backend may only talk to the database](http://localhost:7080/#/tasks/nw-netpol-egress) `nw-netpol-egress`
+- [ ] [The policy lets in too much](http://localhost:7080/#/tasks/nw-netpol-and-or) `nw-netpol-and-or`
+- [ ] [Apply the least-privilege policy](http://localhost:7080/#/tasks/nw-netpol-pick) `nw-netpol-pick`
+- [ ] [Default-deny a namespace but keep DNS](http://localhost:7080/#/tasks/nw-netpol-lockdown) `nw-netpol-lockdown`
+
+#### Chặng 3: Quản trị cụm
+
+**Buổi 11: RBAC và chứng chỉ**
+
+- [ ] [Who am I, and what may they do](http://localhost:7080/#/tasks/ar-whoami) `ar-whoami`
+- [ ] [A ClusterRole for one namespace](http://localhost:7080/#/tasks/ar-rolebinding-scope) `ar-rolebinding-scope`
+- [ ] [Read-only ClusterRole for auditors](http://localhost:7080/#/tasks/ar-clusterrole) `ar-clusterrole`
+- [ ] [ServiceAccount with least privilege](http://localhost:7080/#/tasks/ar-rbac) `ar-rbac`
+- [ ] [New user through the Certificates API](http://localhost:7080/#/tasks/ar-csr-user) `ar-csr-user`
+- [ ] [Check and renew kubeadm certificates](http://localhost:7080/#/tasks/ar-certs) `ar-certs`
+
+**Buổi 12: Helm, Kustomize, CRD, etcd**
+
+- [ ] [Install, upgrade and roll back a chart](http://localhost:7080/#/tasks/ar-helm-install) `ar-helm-install`
+- [ ] [Use a chart without Helm](http://localhost:7080/#/tasks/ar-helm-template) `ar-helm-template`
+- [ ] [Kustomize overlay for production](http://localhost:7080/#/tasks/ar-kustomize) `ar-kustomize`
+- [ ] [Install a CRD and create a resource](http://localhost:7080/#/tasks/ar-crd) `ar-crd`
+- [ ] [Install an operator and let it build the app](http://localhost:7080/#/tasks/ar-operator) `ar-operator`
+- [ ] [etcd backup and restore](http://localhost:7080/#/tasks/ar-etcd) `ar-etcd`
+
+#### Chặng 4: Sửa lỗi
+
+**Buổi 13: Ứng dụng và node**
+
+- [ ] [Events of a failing Pod](http://localhost:7080/#/tasks/tr-events) `tr-events`
+- [ ] [Find the hungriest Pods](http://localhost:7080/#/tasks/tr-top-pod) `tr-top-pod`
+- [ ] [Pod in CrashLoopBackOff](http://localhost:7080/#/tasks/tr-crashloop) `tr-crashloop`
+- [ ] [Container keeps getting killed](http://localhost:7080/#/tasks/tr-oomkilled) `tr-oomkilled`
+- [ ] [Stream a log file with a sidecar](http://localhost:7080/#/tasks/tr-sidecar-logs) `tr-sidecar-logs`
+- [ ] [Drain a node for maintenance](http://localhost:7080/#/tasks/tr-drain) `tr-drain`
+- [ ] [Service without backends](http://localhost:7080/#/tasks/tr-service) `tr-service`
+
+**Buổi 14: Cụm hỏng**
+
+- [ ] [DNS lookups fail in Pods](http://localhost:7080/#/tasks/tr-coredns) `tr-coredns`
+- [ ] [New Services don't route](http://localhost:7080/#/tasks/tr-kube-proxy) `tr-kube-proxy`
+- [ ] [Pods stuck in Pending](http://localhost:7080/#/tasks/tr-scheduler) `tr-scheduler`
+- [ ] [Deployments create no Pods](http://localhost:7080/#/tasks/tr-controller-manager) `tr-controller-manager`
+- [ ] [Worker node NotReady](http://localhost:7080/#/tasks/tr-kubelet) `tr-kubelet`
+- [ ] [Pods stuck in ContainerCreating](http://localhost:7080/#/tasks/tr-cni) `tr-cni`
+- [ ] [API server down](http://localhost:7080/#/tasks/tr-apiserver) `tr-apiserver`
+- [ ] [Control plane down, find the logs](http://localhost:7080/#/tasks/tr-etcd) `tr-etcd`
+
+#### Chặng 5: kubeadm (tự dựng cụm)
+
+Lab chưa có bài về `kubeadm init`, `join` và `upgrade`, nhưng chương trình thi có. Tự làm trên 2-3 máy ảo Linux, gõ tay từng lệnh:
+
+- [ ] [Dựng cụm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) ở phiên bản thấp hơn đề thi một bậc: `kubeadm init`, cài CNI (ví dụ Calico), `kubeadm join` worker
+- [ ] [Nâng cấp cụm](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/): control plane trước, sau đó từng worker
+- [ ] Đọc hiểu [control plane nhiều node (HA)](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/)
+
+#### Chặng 6: Thi thử
+
+- [ ] Bấm **Start exam** (mặc định 16 câu, 120 phút), không xem lời giải
+- [ ] Phần nào điểm thấp thì làm tiếp các bài còn lại của phần đó
+- [ ] Đạt trên 80% ở 3 lần thi thử liên tiếp (điểm đậu là 66%)
+- [ ] Làm 2 lượt [killer.sh](https://killer.sh) kèm theo khi mua đề thi (gói `CKA-SINGLE` không kèm)
 
 ## 5. Khi gặp lỗi
 
