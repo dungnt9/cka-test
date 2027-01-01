@@ -281,9 +281,10 @@ Phần này dành cho trợ lý AI đọc khi người học nói "dạy buổi 
    - Bài tập tự làm, kèm cách kiểm tra bằng lệnh.
    - Lỗi hay gặp và cách xử lý.
 3. **Bảng viết tắt** luôn có, kể cả khi đã dạy ở buổi trước. Ví dụ: `-n` (namespace), `-l` (label selector), `-o` (output), `-f` (file), `-it`, `--dry-run=client`, `deploy`, `svc`, `cm`, `ns`.
-4. **Nhắc đọc đề trước.** Namespace và tên tài nguyên lấy từ đề thi của bài, không đoán. Cần nhớ `ssh` vào đúng node trong đề trước khi gõ `kubectl`.
-5. **Giọng điệu:** tiếng Việt, ngắn, từng bước. Giải thích "vì sao" trước "làm gì".
-6. **Sau buổi:** nhắc người học tự làm lại các bài trong buổi, đánh `[x]` khi làm xong.
+4. **Dịch đề trước khi dạy.** Nếu đề bài trên lab bằng tiếng Anh, dịch nguyên văn đề sang tiếng Việt và để ở đầu buổi, trước mọi lệnh. Giữ nguyên tên tài nguyên, namespace, tên container, image và các giá trị trong đề, không dịch những thứ đó. Sau đó mới đối chiếu từng yêu cầu của đề với lệnh.
+5. **Nhắc đọc đề trước.** Namespace và tên tài nguyên lấy từ đề thi của bài, không đoán. Cần nhớ `ssh` vào đúng node trong đề trước khi gõ `kubectl`.
+6. **Giọng điệu:** tiếng Việt, ngắn, từng bước. Giải thích "vì sao" trước "làm gì".
+7. **Sau buổi:** nhắc người học tự làm lại các bài trong buổi, đánh `[x]` khi làm xong.
 
 ## Nguồn
 
