@@ -267,6 +267,24 @@ git commit -m "Mo ta thay doi"
 git push
 ```
 
+## Cách dạy (ghi nhớ cho trợ lý AI)
+
+Phần này dành cho trợ lý AI đọc khi người học nói "dạy buổi N". Làm đúng cách dưới đây, không hỏi lại.
+
+1. **Buổi N** lấy theo mục "Lộ trình 81 bài cốt lõi" ở trên. Buổi 2 là `wl-configmap`, `wl-secret`, `wl-recreate`, `wl-rollout`, `wl-canary`.
+2. **Mỗi buổi gồm:**
+   - Mục tiêu buổi và vì sao kỹ năng này cần trong đề thi.
+   - Khái niệm ngắn: đối tượng là gì, nó nằm ở đâu trong cụm.
+   - Lệnh từng bước, mỗi lệnh có giải thích **vì sao** dùng.
+   - Bảng viết tắt các cờ và từ viết tắt xuất hiện trong buổi đó.
+   - Ví dụ chạy được trên lab, kèm kết quả mong đợi.
+   - Bài tập tự làm, kèm cách kiểm tra bằng lệnh.
+   - Lỗi hay gặp và cách xử lý.
+3. **Bảng viết tắt** luôn có, kể cả khi đã dạy ở buổi trước. Ví dụ: `-n` (namespace), `-l` (label selector), `-o` (output), `-f` (file), `-it`, `--dry-run=client`, `deploy`, `svc`, `cm`, `ns`.
+4. **Nhắc đọc đề trước.** Namespace và tên tài nguyên lấy từ đề thi của bài, không đoán. Cần nhớ `ssh` vào đúng node trong đề trước khi gõ `kubectl`.
+5. **Giọng điệu:** tiếng Việt, ngắn, từng bước. Giải thích "vì sao" trước "làm gì".
+6. **Sau buổi:** nhắc người học tự làm lại các bài trong buổi, đánh `[x]` khi làm xong.
+
 ## Nguồn
 
 Bài tập, lời giải và giao diện thuộc [MohamedAljoke/cka-sim](https://github.com/MohamedAljoke/cka-sim). Repo này chỉ chứa cấu hình để chạy, image được tải từ đó.
