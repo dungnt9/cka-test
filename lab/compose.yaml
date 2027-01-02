@@ -13,6 +13,7 @@ services:
     image: ghcr.io/mohamedaljoke/cka-sim-lab:main@sha256:7181f7ffcdbb59d52a7fdce38fcaeb2ffb07636a7820804288f57dbbba0f7669
     privileged: true
     init: true
+    restart: unless-stopped
     depends_on:
       secrets: { condition: service_completed_successfully }
     environment:
@@ -33,6 +34,7 @@ services:
     image: ghcr.io/mohamedaljoke/cka-sim-app:main@sha256:d317214686be0f448bd67dcdc39679a31414132517aecd5a9067678595729e2a
     depends_on:
       lab: { condition: service_healthy }
+    restart: unless-stopped
     ports:
       - "127.0.0.1:7080:80" # localhost only: there is no login
     environment:
